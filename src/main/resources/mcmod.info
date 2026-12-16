@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "cursedexplosions",
+		"name": "NTM Cursed Explosions",
+		"description": "LGPL-licensed explosion system from NTM Cursed Addon ported to NTM Space 1.7.10: CursedExplosionNT (attributed explosions with falling blocks) and CursedTorex (toroidal convection mushroom cloud). Nuclear, thermonuclear, balefire and endothermic variants.",
+		"version": "1.0.0",
+		"mcversion": "1.7.10",
+		"url": "",
+		"updateUrl": "",
+		"authorList": ["bufka2011", "Leafia", "movblock", "Alcater", "Drillgon200"],
+		"credits": "Original LGPL code from NTM-Cursed-Addon modules/lgpl-code",
+		"logoFile": "",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["hbm"],
+		"dependencies": ["hbm"],
+		"dependants": [],
+		"useDependencyInformation": true
+	}]
+}

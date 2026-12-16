@@ -1,0 +1,9 @@
+// Дополнительные репозитории зависимостей.
+
+repositories {
+    // GTNH Maven (Angelica, lwjgl3ify и прочие GTNH-артефакты)
+    maven {
+        name = "GTNH"
+        url = uri("https://nexus.gtnewhorizons.com/repository/public/")
+    }
+}
