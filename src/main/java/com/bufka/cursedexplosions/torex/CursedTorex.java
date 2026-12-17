@@ -68,7 +68,7 @@ public class CursedTorex extends Entity {
     public int maxAge = 1000;
     public float humidity = -1;
 
-    boolean valid = false;
+    boolean valid;
     private boolean hasAppliedScale = false;
     private float lastAppliedScale = 1.0F;
     int subt = 0;
@@ -80,6 +80,7 @@ public class CursedTorex extends Entity {
         this.setSize(20F, 40F);
         this.isImmuneToFire = true;
         this.ignoreFrustumCheck = true;
+        this.valid = true;
     }
 
     @Override
