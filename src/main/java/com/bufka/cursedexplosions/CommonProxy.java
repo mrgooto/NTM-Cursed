@@ -5,7 +5,8 @@ package com.bufka.cursedexplosions;
  * Рендер здесь не регистрируется.
  */
 public class CommonProxy {
-	public void registerRenderers() {
-		// no-op на сервере
-	}
+
+    public void registerRenderers() {
+        // no-op на сервере
+    }
 }
