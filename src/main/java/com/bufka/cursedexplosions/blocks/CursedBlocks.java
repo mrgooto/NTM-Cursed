@@ -28,6 +28,7 @@ public final class CursedBlocks {
         0x214434 };
 
     public static Block baleonite;
+    public static Block baleonite_bedrock;
     public static Block scorched_earth;
     public static Block waste_dirt;
     public static Block waste_sand;
@@ -47,8 +48,11 @@ public final class CursedBlocks {
         if (initialized) return;
         initialized = true;
 
-        baleonite = new BaleoniteBlock(Material.rock);
+        baleonite = new BaleoniteBlock(Material.rock, "baleonite", false);
         GameRegistry.registerBlock(baleonite, ItemBlockNamedMeta.class, "baleonite");
+
+        baleonite_bedrock = new BaleoniteBlock(Material.rock, "baleonite_bedrock", true);
+        GameRegistry.registerBlock(baleonite_bedrock, ItemBlockNamedMeta.class, "baleonite_bedrock");
 
         scorched_earth = registerGround(
             Material.ground,

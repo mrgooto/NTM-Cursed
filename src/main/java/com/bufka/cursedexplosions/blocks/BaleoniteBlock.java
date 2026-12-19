@@ -11,10 +11,12 @@ import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionEffect;
@@ -53,14 +55,22 @@ public class BaleoniteBlock extends Block {
         COLORS = sellafieldColors;
     }
 
+    private final boolean bedrock;
+
     @SideOnly(Side.CLIENT)
     private IIcon[][] icons;
 
-    public BaleoniteBlock(Material mat) {
+    public BaleoniteBlock(Material mat, String name, boolean bedrock) {
         super(mat);
-        this.setBlockName("baleonite");
-        this.setHardness(5.0F);
-        this.setResistance(6.0F);
+        this.bedrock = bedrock;
+        this.setBlockName(name);
+        if (bedrock) {
+            this.setBlockUnbreakable();
+            this.setResistance(6000000.0F);
+        } else {
+            this.setHardness(5.0F);
+            this.setResistance(6.0F);
+        }
         this.setStepSound(Block.soundTypeStone);
         this.setCreativeTab(MainRegistry.blockTab);
         this.setTickRandomly(true);
@@ -73,6 +83,11 @@ public class BaleoniteBlock extends Block {
         double delta = g - r;
         int newR = Math.max(0, Math.min(255, (int) Math.round(r + delta * 0.75D)));
         return (newR << 16) | (g << 8) | b;
+    }
+
+    @Override
+    public boolean canCreatureSpawn(EnumCreatureType type, IBlockAccess world, int x, int y, int z) {
+        return !bedrock && super.canCreatureSpawn(type, world, x, y, z);
     }
 
     @Override
@@ -131,13 +146,21 @@ public class BaleoniteBlock extends Block {
             for (int level = 0; level < LEVELS; level++) {
                 int[] tint = COLORS[level];
                 for (int subtype = 0; subtype < TEXTURE_VARIANTS; subtype++) {
-                    // "-bale-" keeps the sprite key unique while TextureAtlasSpriteMutatable strips at the first '-'.
                     String spriteName = baseNames[subtype] + "-bale-" + level + "-" + subtype;
-                    TextureAtlasSpriteMutatable sprite = new TextureAtlasSpriteMutatable(
-                        spriteName,
-                        new RGBMutatorInterpolatedComponentRemap(0x858384, 0x434343, tint[0], tint[1])).setBlockAtlas();
-                    map.setTextureEntry(spriteName, sprite);
-                    icons[level][subtype] = sprite;
+                    TextureAtlasSprite existing = map.getTextureExtry(spriteName);
+                    if (existing != null) {
+                        icons[level][subtype] = existing;
+                    } else {
+                        TextureAtlasSpriteMutatable sprite = new TextureAtlasSpriteMutatable(
+                            spriteName,
+                            new RGBMutatorInterpolatedComponentRemap(0x858384, 0x434343, tint[0], tint[1]))
+                                .setBlockAtlas();
+                        if (map.setTextureEntry(spriteName, sprite)) {
+                            icons[level][subtype] = sprite;
+                        } else {
+                            icons[level][subtype] = map.getTextureExtry(spriteName);
+                        }
+                    }
                 }
             }
             this.blockIcon = icons[0][0];

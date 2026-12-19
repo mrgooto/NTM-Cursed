@@ -16,8 +16,9 @@ import com.hbm.entity.logic.EntityBalefire;
 import com.hbm.explosion.ExplosionNukeGeneric;
 
 /**
- * Replaces HBM-Space's broken EntityBalefire with NTM-Cursed-Addon's crater shape,
- * baleonite deposits, schrabidium->euphemium enrichment, and outer contamination ring.
+ * Exact 1:1 port of NTM-Cursed-Addon MixinExplosionBalefire crater shape,
+ * bedrock-safe baleonite_bedrock conversion, Material.rock-only baleonite deposits,
+ * schrabidium->euphemium enrichment, and outer contamination ring.
  */
 public class CursedEntityBalefire extends EntityBalefire {
 
@@ -167,7 +168,7 @@ public class CursedEntityBalefire extends EntityBalefire {
         // Exact NTM-Cursed-Addon MixinExplosionBalefire crater shape
         int top = Math.min(250, Math.max(this.originY + 5, 1));
         int surface = top;
-        for (int scan = top; scan >= 1; scan--) {
+        for (int scan = top; scan >= 0; scan--) {
             Block b = this.worldObj.getBlock(colX, scan, colZ);
             if (b.isReplaceable(this.worldObj, colX, scan, colZ) && !b.getMaterial()
                 .isLiquid()) {
@@ -189,7 +190,9 @@ public class CursedEntityBalefire extends EntityBalefire {
         int ceilingLimit = Math.min(254, ceiling - 10);
         for (int y = top; y < ceilingLimit; y++) {
             Block b = this.worldObj.getBlock(colX, y, colZ);
-            if (b == Blocks.bedrock || b == ModBlocks.sellafield_bedrock || b == ModBlocks.cmb_brick_reinforced) {
+            if (b == Blocks.bedrock || b == ModBlocks.sellafield_bedrock
+                || b == CursedBlocks.baleonite_bedrock
+                || b == ModBlocks.cmb_brick_reinforced) {
                 break;
             }
             if (b.getMaterial() != Material.air) {
@@ -197,11 +200,11 @@ public class CursedEntityBalefire extends EntityBalefire {
             }
         }
 
-        int floor = Math.max(surface - cavity, 1);
+        int floor = Math.max(surface - cavity, 0);
         int y = surface;
         while (y > floor) {
             Block b = this.worldObj.getBlock(colX, y, colZ);
-            if (b == Blocks.bedrock || b == ModBlocks.sellafield_bedrock) {
+            if (b == Blocks.bedrock || b == ModBlocks.sellafield_bedrock || b == CursedBlocks.baleonite_bedrock) {
                 floor = y;
                 break;
             }
@@ -222,7 +225,7 @@ public class CursedEntityBalefire extends EntityBalefire {
             y--;
         }
 
-        if (this.antimatter && this.worldObj.rand.nextInt(Math.max(1, amplitude)) == 0) {
+        if (this.antimatter && this.worldObj.rand.nextInt(Math.max(1, amplitude)) == 0 && floor > 0) {
             this.worldObj.setBlock(colX, floor, colZ, ModBlocks.volcanic_lava_block, 0, 2);
         } else if (this.worldObj.rand.nextInt(10) == 0 && !this.antimatter) {
             this.worldObj.setBlock(colX, floor + 1, colZ, ModBlocks.balefire, 0, 2);
@@ -233,17 +236,18 @@ public class CursedEntityBalefire extends EntityBalefire {
             }
         }
 
-        // Baleonite (balefire sellafite) deposit lining the crater floor
-        int depositDepth = Math.max(1, 6 * amplitude / radius);
+        // Exact NTM-Cursed-Addon MixinExplosionBalefire deposit rule:
+        // ONLY Material.ROCK is converted — bedrock turns into unbreakable baleonite_bedrock.
+        int depositDepth = 6 * amplitude / radius;
         for (int below = 0; below <= depositDepth; below++) {
             int dy = floor - below;
-            if (dy <= 0) break;
+            if (dy < 0) break;
             Block b = this.worldObj.getBlock(colX, dy, colZ);
-            if (b == Blocks.bedrock || b == ModBlocks.sellafield_bedrock) break;
-            Material m = b.getMaterial();
-            if (m != Material.rock && m != Material.ground && m != Material.sand && m != Material.clay) continue;
+            if (b.getMaterial() != Material.rock) continue;
             int baleMeta = Math.max(0, Math.min(5, depositDepth - below));
-            this.worldObj.setBlock(colX, dy, colZ, CursedBlocks.baleonite, baleMeta, 2);
+            Block target = (b == Blocks.bedrock || b == ModBlocks.sellafield_bedrock
+                || b == CursedBlocks.baleonite_bedrock) ? CursedBlocks.baleonite_bedrock : CursedBlocks.baleonite;
+            this.worldObj.setBlock(colX, dy, colZ, target, baleMeta, 2);
             break;
         }
     }
