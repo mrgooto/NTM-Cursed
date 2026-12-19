@@ -1,1 +1,6 @@
-tile.cursed_detonator.name=Cursed Detonator
+# en_US.lang
+tile.heater_rt.name=Radioisotope Heater
+tile.heater_rt.desc=Generates heat from RTG pellets.$Outputs heat upward and pulls heat from below.
+container.heaterRadioThermal=Radioisotope Heater
+tile.hp_boiler.name=High-Pressure Boiler
+tile.hp_boiler.desc=Large boiler that can boil water or heat up oil.$Can convert water directly to Ultra Dense Steam.$Heat bonus is applied the more compressed it is.$Requires external heat source.$Heat transfer rate: ΔT*0.1 TU/t$Cannot explode

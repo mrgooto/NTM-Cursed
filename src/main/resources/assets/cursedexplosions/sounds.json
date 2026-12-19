@@ -1,0 +1,24 @@
+{
+  "external.arc_welder": {
+    "category": "block",
+    "sounds": [{ "name": "external/stationeers_welder_dualmix_2", "stream": false }]
+  },
+  "external.arc_welder_start": {
+    "category": "block",
+    "sounds": [{ "name": "external/stationeers_welder_arc_start", "stream": false }]
+  },
+  "external.arc_welder_stop": {
+    "category": "block",
+    "sounds": [{ "name": "external/stationeers_welder_arc_stop", "stream": false }]
+  },
+  "external.crafting_tech1_part": {
+    "category": "block",
+    "sounds": [{ "name": "external/crafting_tech1_part", "stream": false }]
+  },
+  "weapon.nuke": { "category": "ambient", "sounds": [{ "name": "weapon/nuclearexplosion", "stream": false }] },
+  "weapon.nuke_n": { "category": "ambient", "sounds": [{ "name": "weapon/nuclearexplosion_louder", "stream": false }] },
+  "weapon.nuke_d": { "category": "ambient", "sounds": [{ "name": "weapon/nuclear_distant_mix_overdrive", "stream": false }] },
+  "weapon.nuke_a": { "category": "ambient", "sounds": [{ "name": "weapon/nuclear_distant", "stream": false }] },
+  "weapon.nuke_s": { "category": "ambient", "sounds": [{ "name": "weapon/nuclearexplosion", "stream": false }] },
+  "weapon.mukeExplosion": { "category": "ambient", "sounds": [{ "name": "weapon/mukeexplosion", "stream": false }] }
+}
